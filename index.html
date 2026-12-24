@@ -1,1 +1,894 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#008080">
+  <title>RETRO PORTAL</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- RETRO PORTAL BOOT SCREEN -->
+<div id="retro-boot-screen">
+  <div class="boot-content">
+    <div class="boot-logo">RETRO PORTAL</div>
+    <p class="boot-subtitle">Personal Computer System</p>
+
+    <div class="boot-loading">
+      <div id="boot-progress"></div>
+    </div>
+
+    <p id="boot-status">システムを起動しています...</p>
+
+    <p class="boot-version">RETRO PORTAL SYSTEM 1.0</p>
+  </div>
+</div>
+
+  <main id="desktop">
+    <div class="desktop-icons">
+      <button class="desktop-icon" data-open="computer">
+        <span>💻</span><small>My Computer</small>
+      </button>
+      <button class="desktop-icon" data-open="calculator">
+        <span>🧮</span><small>Calculator</small>
+      </button>
+      <button class="desktop-icon" data-open="notepad">
+        <span>📝</span><small>Notepad</small>
+      </button>
+      <button class="desktop-icon" data-open="games">
+        <span>🎮</span><small>Games</small>
+      </button>
+      <button class="desktop-icon" data-open="music">
+  <span>🎵</span>
+  <small>RETRO MUSIC</small>
+</button>      
+<button class="desktop-icon" data-open="media">
+  <span class="media-icon">🎬</span>
+  <small>MEDIA PLAYER</small>
+</button>
+ <button class="desktop-icon" data-open="pet">
+  <span>🐶</span>
+  <small>バー犬</small>
+</button>
+      <button class="desktop-icon" data-open="minigames">
+  <span>🕹️</span>
+  <small>RETRO MINI GAMES</small>
+</button>
+      <button class="desktop-icon" data-open="links">
+        <span>🌐</span><small>Internet</small>
+      </button>
+      <button class="desktop-icon" data-open="random">
+        <span>🎲</span><small>Random</small>
+      </button>
+      <button class="desktop-icon" data-open="settings">
+        <span>⚙️</span><small>Settings</small>
+      </button>
+      <button class="desktop-icon" data-open="screensaver">
+  <span>🖥️</span>
+  <small>SCREENSAVER</small>
+</button>
+      <button class="desktop-icon" data-open="recycle">
+        <span>🗑️</span><small>Recycle Bin</small>
+      </button>
+      <button class="desktop-icon" data-open="shutdown">
+  <span>🔌</span>
+  <small>SHUT DOWN</small>
+</button>    
+    </div>
+
+    <section class="window" id="window-computer" data-title="My Computer">
+      <header class="title-bar">
+        <span>💻 My Computer</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content">
+        <h2>Welcome to RETRO PORTAL!</h2>
+        <p>あなた専用のレトロなデスクトップへようこそ。</p>
+        <hr>
+        <p>ここからいろいろなアプリを起動できます。</p>
+        <ul>
+          <li>Calculator - 電卓</li>
+          <li>Notepad - メモ帳</li>
+          <li>Games - ミニゲーム</li>
+          <li>Internet - お気に入りリンク</li>
+        </ul>
+        <p class="system-info">RETRO PORTAL SYSTEM v1.0</p>
+      </div>
+    </section>
+
+    <section class="window" id="window-calculator" data-title="Calculator">
+      <header class="title-bar">
+        <span>🧮 Calculator</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content">
+        <input id="calc-display" class="calc-display" value="0" readonly>
+        <div class="calc-grid">
+          <button data-calc="clear">C</button>
+          <button data-calc="back">←</button>
+          <button data-calc="/">÷</button>
+          <button data-calc="*">×</button>
+          <button data-calc="7">7</button>
+          <button data-calc="8">8</button>
+          <button data-calc="9">9</button>
+          <button data-calc="-">−</button>
+          <button data-calc="4">4</button>
+          <button data-calc="5">5</button>
+          <button data-calc="6">6</button>
+          <button data-calc="+">+</button>
+          <button data-calc="1">1</button>
+          <button data-calc="2">2</button>
+          <button data-calc="3">3</button>
+          <button data-calc="=" class="equals">=</button>
+          <button data-calc="0" class="zero">0</button>
+          <button data-calc=".">.</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="window-notepad" data-title="Notepad">
+      <header class="title-bar">
+        <span>📝 Notepad</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content">
+        <div class="app-toolbar">
+          <span>File</span>
+          <button id="clear-note">Clear</button>
+          <span id="note-status">自動保存</span>
+        </div>
+        <textarea id="notepad" placeholder="ここにメモを入力..."></textarea>
+      </div>
+    </section>
+
+    
+<!-- Games -->
+<section class="window" id="window-games" data-title="RETRO CLICKER">
+  <header class="title-bar">
+    <span>🎮 RETRO CLICKER</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content">
+    <h2>🪙 RETRO CLICKER</h2>
+
+    <div class="clicker-stats">
+      <p>所持コイン</p>
+      <h1 id="clicker-coins">0</h1>
+      <p>1クリック：<span id="clicker-power">1</span> コイン</p>
+      <p>自動生産：<span id="clicker-per-second">0</span> コイン / 秒</p>
+    </div>
+
+    <div class="clicker-main">
+      <button id="clicker-button" class="clicker-button">
+        💰
+        <span>CLICK!</span>
+      </button>
+    </div>
+
+    <hr>
+
+    <h3>🛒 アップグレードショップ</h3>
+
+    <div class="upgrade-list">
+      <div class="upgrade-item">
+        <div>
+          <strong>🖱️ クリック強化</strong>
+          <p>1クリックの獲得量を増やす</p>
+          <p>レベル：<span id="click-upgrade-level">0</span></p>
+        </div>
+        <button id="buy-click-upgrade">
+          購入 <span id="click-upgrade-cost">10</span> コイン
+        </button>
+      </div>
+
+      <div class="upgrade-item">
+        <div>
+          <strong>🤖 自動クリック</strong>
+          <p>毎秒コインを自動で獲得</p>
+          <p>レベル：<span id="auto-upgrade-level">0</span></p>
+        </div>
+        <button id="buy-auto-upgrade">
+          購入 <span id="auto-upgrade-cost">25</span> コイン
+        </button>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="clicker-footer">
+      <p>🏆 累計獲得コイン：<span id="clicker-total">0</span></p>
+      <button id="clicker-save">セーブ</button>
+      <button id="clicker-reset">データリセット</button>
+      <p id="clicker-message">クリックしてコインを集めよう！</p>
+    </div>
+  </div>
+</section>
+<!-- BAR-KEN VIRTUAL PET -->
+<section class="window" id="window-pet" data-title="バー犬">
+  <header class="title-bar">
+    <span>🐶 バー犬 - Virtual Pet</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content pet-content">
+    <h2>🐾 バー犬のお部屋</h2>
+
+    <div class="pet-room">
+      <div id="pet-sprite">🐕</div>
+      <div id="pet-message">こんにちは！ぼくはバー犬！</div>
+    </div>
+
+    <div class="pet-info">
+      <h3 id="pet-name">バー犬</h3>
+      <p>レベル：<span id="pet-level">1</span></p>
+      <p>経験値：<span id="pet-exp">0</span></p>
+    </div>
+
+    <div class="pet-status">
+      <p>🍖 満腹度 <span id="pet-hunger">100</span>%</p>
+      <progress id="pet-hunger-bar" max="100" value="100"></progress>
+
+      <p>❤️ 幸福度 <span id="pet-happiness">100</span>%</p>
+      <progress id="pet-happiness-bar" max="100" value="100"></progress>
+
+      <p>⚡ 体力 <span id="pet-energy">100</span>%</p>
+      <progress id="pet-energy-bar" max="100" value="100"></progress>
+    </div>
+
+    <div class="pet-actions">
+      <button id="pet-feed">🍖 ごはん</button>
+      <button id="pet-play">🎾 遊ぶ</button>
+      <button id="pet-pat">❤️ なでる</button>
+      <button id="pet-sleep">😴 寝る</button>
+    </div>
+
+    <p id="pet-status">バー犬は元気いっぱい！</p>
+  </div>
+</section>
+<!-- RETRO MINI GAMES -->
+<section class="window" id="window-minigames" data-title="RETRO MINI GAMES">
+  <header class="title-bar">
+    <span>🕹️ RETRO MINI GAMES</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content minigames-content">
+    <div class="minigames-header">
+      <h2>RETRO MINI GAMES</h2>
+      <p>WELCOME TO THE GAME CENTER!</p>
+      <p>好きなゲームを選んでね。</p>
+    </div>
+
+    <div class="minigames-grid">
+
+      <button class="minigame-card" data-game="snake">
+        <span>🐍</span>
+        <strong>SNAKE</strong>
+        <small>スネーク</small>
+      </button>
+
+      <button class="minigame-card" data-game="breakout">
+        <span>🧱</span>
+        <strong>BREAKOUT</strong>
+        <small>ブロック崩し</small>
+      </button>
+
+      <button class="minigame-card" data-game="shooter">
+        <span>🚀</span>
+        <strong>SPACE SHOOTER</strong>
+        <small>スペースシューティング</small>
+      </button>
+
+      <button class="minigame-card" data-game="mole">
+        <span>🐹</span>
+        <strong>WHACK A MOLE</strong>
+        <small>モグラたたき</small>
+      </button>
+
+      <button class="minigame-card" data-game="2048">
+        <span>🔢</span>
+        <strong>2048</strong>
+        <small>数字パズル</small>
+      </button>
+
+      <button class="minigame-card" data-game="minesweeper">
+        <span>💣</span>
+        <strong>MINESWEEPER</strong>
+        <small>マインスイーパー</small>
+      </button>
+
+    </div>
+
+    <div class="minigames-footer">
+      <span>RETRO PORTAL GAME CENTER</span>
+      <span>6 GAMES AVAILABLE</span>
+    </div>
+  </div>
+</section>
+<!-- SNAKE GAME -->
+<section class="window" id="window-snake" data-title="SNAKE">
+  <header class="title-bar">
+    <span>🐍 SNAKE GAME</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content snake-content">
+    <h2>SNAKE GAME</h2>
+
+    <div class="snake-info">
+      SCORE: <span id="snake-score">0</span>
+      <span>BEST: <span id="snake-best">0</span></span>
+    </div>
+
+    <canvas id="snake-canvas" width="400" height="400"></canvas>
+
+    <p id="snake-message">STARTを押してゲーム開始！</p>
+
+    <div class="snake-controls">
+      <button id="snake-start">START / RESTART</button>
+      <button id="snake-pause">PAUSE</button>
+    </div>
+
+    <div class="snake-pad">
+      <button data-direction="up">▲</button>
+      <div>
+        <button data-direction="left">◀</button>
+        <button data-direction="down">▼</button>
+        <button data-direction="right">▶</button>
+      </div>
+    </div>
+
+    <p class="snake-help">
+      PC：矢印キーで操作<br>
+      iPad・スマホ：画面のボタンで操作
+    </p>
+  </div>
+</section>
+
+<!-- SPACE SHOOTER GAME -->
+<section class="window" id="window-shooter" data-title="SPACE SHOOTER">
+  <header class="title-bar">
+    <span>🚀 SPACE SHOOTER</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content shooter-content">
+    <h2>SPACE SHOOTER</h2>
+
+    <div class="shooter-info">
+      <span>SCORE: <span id="shooter-score">0</span></span>
+      <span>残機: <span id="shooter-lives">3</span></span>
+    </div>
+
+    <canvas id="shooter-canvas" width="480" height="520"></canvas>
+
+    <p id="shooter-message">STARTを押して出撃！</p>
+
+    <div class="shooter-controls">
+      <button id="shooter-start">START / RESTART</button>
+      <button id="shooter-pause">PAUSE</button>
+    </div>
+
+    <div class="shooter-pad">
+      <button id="shooter-left">◀ 左</button>
+      <button id="shooter-fire">🔥 FIRE</button>
+      <button id="shooter-right">右 ▶</button>
+    </div>
+
+    <p class="shooter-help">
+      PC：← → キーで移動、スペースキーで攻撃<br>
+      iPad：画面のボタンで移動・攻撃
+    </p>
+  </div>
+</section>
+
+<!-- RETRO MUSIC -->
+<section class="window" id="window-music" data-title="RETRO MUSIC">
+  <header class="title-bar">
+    <span>🎵 RETRO MUSIC</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content retro-music">
+    <h2>♫ RETRO MUSIC PLAYER</h2>
+
+    <div class="music-display">
+      <div id="music-cover">♫</div>
+      <strong id="music-title">No Track Playing</strong>
+      <p id="music-status">音楽を追加してください</p>
+
+      <input type="range" id="music-progress"
+        min="0" max="100" value="0">
+
+      <div class="music-time">
+        <span id="music-current">00:00</span>
+        <span id="music-duration">00:00</span>
+      </div>
+
+      
+      <div class="music-controls">
+        <button id="music-prev">|◀</button>
+        <button id="music-play">▶</button>
+        <button id="music-next">▶|</button>
+      </div>
+
+      <div class="music-modes">
+        <button id="music-repeat" type="button">🔁 リピート：OFF</button>
+        <button id="music-one-repeat" type="button">🔂 1曲：OFF</button>
+        <button id="music-shuffle" type="button">🔀 シャッフル：OFF</button>
+      </div>
+
+
+      <label>音量</label>
+      <input type="range" id="music-volume"
+        min="0" max="1" step="0.01" value="0.7">
+    </div>
+
+    <hr>
+
+    <label for="music-files">音楽ファイルを追加</label>
+    <input type="file" id="music-files"
+  accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,audio/*"
+  multiple>
+
+    <h3>PLAYLIST</h3>
+    <div id="music-playlist"></div>
+  </div>
+</section>
+
+    <section class="window" id="window-links" data-title="Internet">
+      <header class="title-bar">
+        <span>🌐 Internet Explorer</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content">
+        <h2>My Favorite Links</h2>
+        <form id="link-form">
+          <input id="link-name" placeholder="サイト名" required>
+          <input id="link-url" placeholder="URL (https://...)" required>
+          <button type="submit">ADD</button>
+        </form>
+        <div id="link-list"></div>
+      </div>
+    </section>
+   
+<!-- RETRO SCREENSAVER -->
+<section class="window" id="window-screensaver" data-title="SCREENSAVER SETTINGS">
+  <header class="title-bar">
+    <span>🖥️ SCREENSAVER SETTINGS</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content">
+    <h2>SCREEN SAVER</h2>
+
+    <label for="screensaver-type">スクリーンセーバーの種類</label>
+    <select id="screensaver-type">
+      <option value="dvd">DVDロゴ</option>
+      <option value="stars">星空</option>
+      <option value="pipes">3Dパイプ風</option>
+    </select>
+
+    <p>起動までの時間</p>
+    <select id="screensaver-delay">
+      <option value="30">30秒</option>
+      <option value="60" selected>1分</option>
+      <option value="120">2分</option>
+      <option value="300">5分</option>
+    </select>
+
+    <p>
+      <button id="screensaver-preview">プレビュー</button>
+      <button id="screensaver-save">設定を保存</button>
+    </p>
+
+    <p id="screensaver-status">設定を選択してください。</p>
+  </div>
+</section>
+
+<!-- SCREENSAVER DISPLAY -->
+<div id="screensaver-overlay">
+  <canvas id="screensaver-canvas"></canvas>
+  <button id="screensaver-exit">終了（ESC）</button>
+</div>
+
+<!-- RETRO MEDIA PLAYER -->
+<section class="window" id="window-media" data-title="RETRO MEDIA PLAYER">
+  <header class="title-bar">
+    <span>🎬 RETRO MEDIA PLAYER</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content retro-media">
+    <h2>▶ RETRO MEDIA PLAYER</h2>
+
+    <div class="media-screen">
+      <video id="media-video" controls playsinline>
+      </video>
+      <p id="media-status">動画ファイルを選択してください</p>
+    </div>
+
+    <label for="media-files">MP4動画を読み込む</label>
+    <input
+      type="file"
+      id="media-files"
+      accept="video/mp4,video/*"
+      multiple
+    >
+
+    <h3>PLAYLIST</h3>
+    <div id="media-playlist"></div>
+  </div>
+</section>
+ 
+<!-- BREAKOUT GAME -->
+<section class="window" id="window-breakout" data-title="BREAKOUT">
+  <header class="title-bar">
+    <span>🧱 BREAKOUT GAME</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content breakout-content">
+    <h2>BREAKOUT</h2>
+
+    <div class="breakout-info">
+      <span>SCORE: <span id="breakout-score">0</span></span>
+      <span>残機: <span id="breakout-lives">3</span></span>
+    </div>
+
+    <canvas id="breakout-canvas" width="480" height="400"></canvas>
+
+    <p id="breakout-message">STARTを押してゲーム開始！</p>
+
+    <div class="breakout-controls">
+      <button id="breakout-start">START / RESTART</button>
+      <button id="breakout-pause">PAUSE</button>
+    </div>
+
+    <div class="breakout-pad">
+      <button id="breakout-left">◀ 左</button>
+      <button id="breakout-right">右 ▶</button>
+    </div>
+
+    <p class="breakout-help">
+      PC：← → キーで操作<br>
+      iPad：画面の左右ボタンで操作
+    </p>
+  </div>
+</section>
+
+<!-- WHACK A MOLE GAME -->
+<section class="window" id="window-mole" data-title="WHACK A MOLE">
+  <header class="title-bar">
+    <span>🐹 WHACK A MOLE</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content mole-content">
+    <h2>WHACK A MOLE!</h2>
+
+    <div class="mole-info">
+      <span>SCORE: <span id="mole-score">0</span></span>
+      <span>TIME: <span id="mole-time">30</span></span>
+      <span>BEST: <span id="mole-best">0</span></span>
+    </div>
+
+    <p id="mole-message">STARTを押してゲーム開始！</p>
+
+    <div class="mole-grid">
+      <button class="mole-hole" data-hole="0">🕳️</button>
+      <button class="mole-hole" data-hole="1">🕳️</button>
+      <button class="mole-hole" data-hole="2">🕳️</button>
+      <button class="mole-hole" data-hole="3">🕳️</button>
+      <button class="mole-hole" data-hole="4">🕳️</button>
+      <button class="mole-hole" data-hole="5">🕳️</button>
+      <button class="mole-hole" data-hole="6">🕳️</button>
+      <button class="mole-hole" data-hole="7">🕳️</button>
+      <button class="mole-hole" data-hole="8">🕳️</button>
+    </div>
+
+    <div class="mole-controls">
+      <button id="mole-start">START / RESTART</button>
+    </div>
+
+    <p class="mole-help">
+      出てきたモグラをタップ！<br>
+      30秒以内にたくさん叩こう！
+    </p>
+  </div>
+</section>
+
+<!-- 2048 GAME -->
+<section class="window" id="window-2048" data-title="2048">
+  <header class="title-bar">
+    <span>🔢 2048 GAME</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content game2048-content">
+    <h2>2048</h2>
+
+    <div class="game2048-info">
+      <div>SCORE <span id="game2048-score">0</span></div>
+      <div>BEST <span id="game2048-best">0</span></div>
+    </div>
+
+    <p id="game2048-message">
+      同じ数字を合体させて2048を目指そう！
+    </p>
+
+    <div id="game2048-board"></div>
+
+    <button id="game2048-start">NEW GAME</button>
+
+    <p class="game2048-help">
+      PC：矢印キーで操作<br>
+      iPad：画面を上下左右にスワイプ
+    </p>
+  </div>
+</section>
+
+<!-- MINESWEEPER GAME -->
+<section class="window" id="window-minesweeper" data-title="MINESWEEPER">
+  <header class="title-bar">
+    <span>💣 MINESWEEPER</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content mines-content">
+    <h2>💣 MINESWEEPER</h2>
+
+    <div class="mines-info">
+      <span>💣 <span id="mines-count">10</span></span>
+      <span>TIME: <span id="mines-time">0</span></span>
+      <span>BEST: <span id="mines-best">---</span></span>
+    </div>
+
+    <p id="mines-message">
+      地雷を避けてすべての安全なマスを開こう！
+    </p>
+
+    <div id="mines-board"></div>
+
+    <div class="mines-controls">
+      <button id="mines-start">NEW GAME</button>
+      <button id="mines-flag">🚩 旗モード：OFF</button>
+    </div>
+
+    <p class="mines-help">
+      PC：左クリックで開く・右クリックで旗<br>
+      iPad：旗モードを切り替えてタップ
+    </p>
+  </div>
+</section>
+
+<!-- INTERNET BROWSER WINDOW -->
+<section class="window" id="window-browser" data-title="Internet">
+  <header class="title-bar">
+    <span id="browser-window-title">🌐 Internet</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content browser-content">
+    <div class="browser-address">
+      <span>URL:</span>
+      <input id="browser-address" type="text" readonly>
+      <button id="browser-reload" type="button">更新</button>
+    </div>
+
+    <iframe
+      id="browser-frame"
+      title="Website"
+      src="about:blank"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+</section>
+
+
+    <section class="window" id="window-random" data-title="Random">
+      <header class="title-bar">
+        <span>🎲 Random Box</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content random-content">
+        <h2>RANDOM MESSAGE</h2>
+        <div id="random-result">ボタンを押してね！</div>
+        <button id="random-button" class="big-button">GENERATE!</button>
+      </div>
+    </section>
+
+    <!-- Settings -->
+<section class="window" id="window-settings" data-title="Settings">
+  <header class="title-bar">
+    <span>⚙️ Settings</span>
+
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </header>
+
+  <div class="window-content">
+    <h2>画面のプロパティ</h2>
+
+    <div class="property-tabs">
+      <button class="property-tab active">背景</button>
+    </div>
+
+    <div class="property-preview">
+      <div id="wallpaper-preview">
+        RETRO PORTAL
+      </div>
+    </div>
+
+    <p>壁紙を選択してください。</p>
+
+    <div class="wallpaper-options">
+      <button data-wallpaper="#008080">Classic Teal</button>
+      <button data-wallpaper="#000080">Navy Blue</button>
+      <button data-wallpaper="#387a38">Green</button>
+      <button data-wallpaper="#704080">Purple</button>
+      <button data-wallpaper="#202020">Dark</button>
+    </div>
+
+    <hr>
+
+    <label for="wallpaper-file">
+      写真・画像ファイルを選択
+    </label>
+
+    <input
+      type="file"
+      id="wallpaper-file"
+      accept="image/*"
+    >
+
+    <p id="wallpaper-status">画像を選択してください。</p>
+
+    <div class="property-buttons">
+      <button id="wallpaper-apply">適用</button>
+      <button id="wallpaper-ok">OK</button>
+      <button id="wallpaper-cancel">キャンセル</button>
+    </div>
+  </div>
+</section>
+
+    <section class="window" id="window-recycle" data-title="Recycle Bin">
+      <header class="title-bar">
+        <span>🗑️ Recycle Bin</span>
+        <div class="window-controls">
+          <button data-action="minimize">_</button>
+          <button data-action="maximize">□</button>
+          <button data-action="close">×</button>
+        </div>
+      </header>
+      <div class="window-content">
+        <h2>Recycle Bin</h2>
+        <p>ごみ箱は空です。</p>
+      </div>
+    </section>
+   <!-- SHUT DOWN WINDOW -->
+<section class="window" id="window-shutdown" data-title="SHUT DOWN">
+  <div class="title-bar">
+    <span>🔌 RETRO PORTAL</span>
+    <div class="window-controls">
+      <button data-action="minimize">_</button>
+      <button data-action="maximize">□</button>
+      <button data-action="close">×</button>
+    </div>
+  </div>
+
+  <div class="window-content shutdown-content">
+    <h3>システムを終了しますか？</h3>
+    <p>RETRO PORTALをシャットダウンします。</p>
+
+    <div class="shutdown-buttons">
+      <button id="shutdown-yes">はい</button>
+      <button id="shutdown-no">いいえ</button>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer id="taskbar">
+    <button id="start-button">🪟 Start</button>
+    <div id="taskbar-windows"></div>
+    <div id="taskbar-clock">00:00</div>
+  </footer>
+
+  <div id="start-menu" class="hidden">
+    <div class="start-heading">RETRO PORTAL</div>
+    <button data-open="computer">💻 My Computer</button>
+    <button data-open="calculator">🧮 Calculator</button>
+    <button data-open="notepad">📝 Notepad</button>
+    <button data-open="games">🎮 Games</button>
+    <button data-open="pet">🐶 バー犬</button>
+    <button data-open="minigames">🕹️ RETRO MINI GAMES</button>
+    <button data-open="music">🎵 RETRO MUSIC</button>
+    <button data-open="links">🌐 Internet</button>
+    <button data-open="random">🎲 Random</button>
+    <button data-open="settings">⚙️ Settings</button>
+    <button data-open="recycle">🗑️ Recycle Bin</button>   
+  </div>
+
+</body>
+</html>
+
